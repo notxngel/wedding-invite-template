@@ -213,7 +213,7 @@ body::before {
 
 .navbar__container {
   display: flex;
-  justify-content: center; /* Center menu when logo is hidden */
+  justify-content: space-between; /* Space logo, menu, and language toggle */
   align-items: center;
   width: 100%;
 }
@@ -233,7 +233,7 @@ body::before {
   display: flex;
   gap: 1.5rem; /* Gap moderado y equilibrado */
   list-style: none;
-  margin: 0;
+  margin: 0 auto; /* Empuja el menú al centro */
   padding: 0;
   flex-wrap: wrap;
   justify-content: center;
@@ -264,6 +264,28 @@ body::before {
   width: 40%;
 }
 
+/* Elemento: Botón de Idioma */
+.navbar__lang {
+  background: none;
+  border: none;
+  padding: 0.6em 1em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0;
+}
+
+.navbar__lang::before {
+  display: none; /* remove hover line */
+}
+
+.navbar__lang::after {
+  display: none; /* remove hover line */
+}
+
+.navbar__lang:hover {
+  background: transparent;
+}
 
 
 /* --- 7. HERO: Sección de portada principal --- */
@@ -1086,6 +1108,14 @@ body::before {
   .navbar__link {
     font-size: 0.7rem;
     padding: 0.4em 0.2em;
+  }
+
+  .navbar__lang {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.65rem;
+    margin-left: 0.2rem;
+    border-width: 0.5px;
+    gap: 0.2rem;
   }
 
   /* --- Hero --- */

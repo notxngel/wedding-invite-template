@@ -1,6 +1,6 @@
 /** i18n — Soporte bilingüe (ES por defecto, EN con ?lang=en) **/
 
-const LANG = (() => {
+let LANG = (() => {
   const params = new URLSearchParams(window.location.search);
   return params.get("lang") === "en" ? "en" : "es";
 })();
@@ -232,15 +232,13 @@ function t(key) {
 
 /** Aplicar traducciones a todos los elementos con data-i18n **/
 function applyTranslations() {
-  if (LANG === "es") return; // Español es el idioma base del HTML
-
   // Cambiar el atributo lang del <html>
-  document.documentElement.lang = "en";
+  document.documentElement.lang = LANG;
 
   // Traducir elementos estáticos con data-i18n
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.getAttribute("data-i18n");
-    const value = t(key);
+    const value = I18N[LANG]?.[key] ?? I18N.es[key];
     if (value) {
       // Soportar HTML en ciertas keys (como modal_deadline que tiene <strong>)
       if (value.includes("<")) {
@@ -254,17 +252,37 @@ function applyTranslations() {
   // Traducir placeholders con data-i18n-placeholder
   document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
     const key = el.getAttribute("data-i18n-placeholder");
-    const value = t(key);
+    const value = I18N[LANG]?.[key] ?? I18N.es[key];
     if (value) el.placeholder = value;
   });
 
   // Traducir aria-labels con data-i18n-aria
   document.querySelectorAll("[data-i18n-aria]").forEach(el => {
     const key = el.getAttribute("data-i18n-aria");
-    const value = t(key);
+    const value = I18N[LANG]?.[key] ?? I18N.es[key];
     if (value) el.setAttribute("aria-label", value);
   });
+
+  // Actualizar el botón de idioma
+  const label = document.getElementById("langLabel");
+  if (label) {
+    label.textContent = LANG === "es" ? "ENG" : "ESP";
+  }
+}
+
+/** Toggle de idioma dinámico **/
+function toggleLanguage() {
+  LANG = LANG === "es" ? "en" : "es";
+  applyTranslations();
 }
 
 // Ejecutar traducciones al cargar
 applyTranslations();
+
+// Conectar el botón de idioma
+document.addEventListener("DOMContentLoaded", () => {
+  const langBtn = document.getElementById("langToggle");
+  if (langBtn) {
+    langBtn.addEventListener("click", toggleLanguage);
+  }
+});
