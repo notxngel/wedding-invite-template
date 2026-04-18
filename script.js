@@ -120,33 +120,63 @@ function toggleFAQ(button) {
   }
 }
 
-/** 3. NAVBAR: Lógica de visibilidad al hacer scroll **/
-(function initNavbarScroll() {
+/** 3. NAVBAR: Lógica de visibilidad y menú móvil **/
+(function initNavbar() {
   const navbar = document.querySelector(".navbar");
+  const toggle = document.getElementById("navbarToggle");
+  const menu = document.getElementById("navbarMenu");
   const heroSection = document.getElementById("home");
+  const links = document.querySelectorAll(".navbar__link");
 
-  if (!navbar || !heroSection) return;
+  if (!navbar) return;
 
-  let isTicking = false;
+  // --- 3.1 Toggle Menú Móvil ---
+  if (toggle && menu) {
+    toggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        navbar.classList.toggle("is-open");
+        const isOpen = navbar.classList.contains("is-open");
+        toggle.setAttribute("aria-expanded", String(isOpen));
+    });
 
-  window.addEventListener("scroll", () => {
-    if (!isTicking) {
-      window.requestAnimationFrame(() => {
-        const scrollY = window.scrollY;
-        const heroBottom = heroSection.offsetHeight - 80; // Margen para que sea fluido
-        
-        if (scrollY >= heroBottom) {
-          // Aparece al salir del hero
-          navbar.classList.add("is-visible");
-        } else if (scrollY < 100) {
-          // Se oculta solo al regresar completamente arriba
-          navbar.classList.remove("is-visible");
+    // Cerrar al hacer click fuera
+    document.addEventListener("click", (e) => {
+        if (!navbar.contains(e.target)) {
+            navbar.classList.remove("is-open");
+            toggle.setAttribute("aria-expanded", "false");
         }
-        isTicking = false;
-      });
-      isTicking = true;
-    }
-  });
+    });
+
+    // Cerrar al hacer click en un link
+    links.forEach(link => {
+        link.addEventListener("click", () => {
+            navbar.classList.remove("is-open");
+            toggle.setAttribute("aria-expanded", "false");
+        });
+    });
+  }
+
+  // --- 3.2 Scroll Visibility ---
+  if (heroSection) {
+    let isTicking = false;
+    window.addEventListener("scroll", () => {
+      if (!isTicking) {
+        window.requestAnimationFrame(() => {
+          const scrollY = window.scrollY;
+          const heroBottom = heroSection.offsetHeight - 80;
+          
+          if (scrollY >= heroBottom) {
+            navbar.classList.add("is-visible");
+          } else if (scrollY < 100) {
+            navbar.classList.remove("is-visible");
+            navbar.classList.remove("is-open"); // También cerramos el menú si lo hay
+          }
+          isTicking = false;
+        });
+        isTicking = true;
+      }
+    });
+  }
 })();
 
 /** 4. MODAL: Apertura y cierre del RSVP **/

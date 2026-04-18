@@ -23,14 +23,14 @@ const I18N = {
     countdown_passed: "¡A partir de hoy, somos esposos!",
 
     // Album
-    album_title: "Consectetur Adipiscing",
-    album_subtitle: "Lorem ipsum dolor sit amet elit",
-    caption_1: "Lorem ipsum",
-    caption_2: "Dolor sit amet",
-    caption_3: "Consectetur adipiscing",
-    caption_4: "Sed do eiusmod",
-    caption_5: "Tempor incididunt",
-    caption_6: "Labore et dolore",
+    album_title: "Momentos que nos trajeron aquí",
+    album_subtitle: "Un día que cambió nuestras vidas para siempre",
+    caption_1: "La gran pregunta",
+    caption_2: "¡Dijo que sí!",
+    caption_3: "Tú y yo, siempre",
+    caption_4: "Para siempre",
+    caption_5: "Con todo mi corazón",
+    caption_6: "Mi lugar favorito",
 
     // Details
     details_title: "Detalles del Evento",
@@ -132,14 +132,14 @@ const I18N = {
     countdown_passed: "As of today, we are married!",
 
     // Album
-    album_title: "Consectetur Adipiscing",
-    album_subtitle: "Lorem ipsum dolor sit amet elit",
-    caption_1: "Lorem ipsum",
-    caption_2: "Dolor sit amet",
-    caption_3: "Consectetur adipiscing",
-    caption_4: "Sed do eiusmod",
-    caption_5: "Tempor incididunt",
-    caption_6: "Labore et dolore",
+    album_title: "Moments that brought us here",
+    album_subtitle: "A day that changed our lives forever",
+    caption_1: "The big question",
+    caption_2: "She said yes!",
+    caption_3: "You and me, always",
+    caption_4: "Forever",
+    caption_5: "With all my heart",
+    caption_6: "My favorite place",
 
     // Details
     details_title: "Event Details",
